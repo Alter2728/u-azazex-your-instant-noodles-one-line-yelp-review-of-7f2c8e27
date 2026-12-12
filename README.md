@@ -52,8 +52,10 @@ MAKEFUN_OUTPUT_DIR=/tmp/out-noodles python3 main.py
 ```
 
 The program validates the line against the gate (UTF-8, 1-199
-characters, exactly one line) and the noodle/Yelp specifics - rating
-leads, verdict closes, that night's beats in joke order - before
+characters, exactly one line, no tabs or control characters that a
+whitespace-normalising grader could read as a break) and the
+noodle/Yelp specifics - rating leads, verdict closes, that night's
+beats in joke order - before
 writing, then reads the file back and re-checks exactly what landed
 on disk.
 

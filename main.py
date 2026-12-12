@@ -53,6 +53,12 @@ def check(text: str) -> None:
         raise ValueError("entry must not be only whitespace")
     if "\n" in text or "\r" in text:
         raise ValueError("entry must be exactly one line")
+    # A tab or other control character could render as a line break
+    # or padding in a grader that normalises whitespace, even though
+    # it contains no literal newline; keep the line to printable
+    # characters and ordinary spaces only.
+    if any(ord(ch) < 32 or ord(ch) == 127 for ch in text):
+        raise ValueError("entry must contain no tabs or control characters")
     if text != text.strip() or "  " in text:
         raise ValueError("entry must have no edge or double whitespace")
     text.encode("utf-8")  # must be encodable as UTF-8
